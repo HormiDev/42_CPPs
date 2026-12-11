@@ -124,6 +124,18 @@ La función recibida como tercer parámetro puede recibir su argumento por refer
 - `Array.{h, hpp}`
 - `Array.tpp` (opcional)
 
+### Compilación
+
+Desde `Module07/ex02`, ejecuta `make` con un compilador compatible con C++98.
+El objetivo predeterminado construye el ejecutable `Array` a partir de `main.cpp`.
+`make` muestra los títulos aunque el ejecutable ya esté al día.
+Los cambios en `Array.hpp` o `Array.tpp` vuelven a compilar `main.cpp`.
+Ejecuta `./Array` para correr las pruebas de `main.cpp`.
+
+- `make clean` elimina `main.o`.
+- `make fclean` elimina también el ejecutable `Array`.
+- `make re` limpia y vuelve a compilar el ejercicio.
+
 ### Prohibido
 
 - Ninguno.

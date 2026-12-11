@@ -27,7 +27,10 @@ OBJS = $(SRCS:.cpp=.o)
 
 all: $(NAME)
 
-$(NAME): ide-dieg cpp_title $(OBJS)
+# Muestra los títulos sin forzar un reenlazado.
+$(NAME) $(OBJS): | cpp_title
+
+$(NAME): $(OBJS)
 	@echo "$(YELLOW)Compiling $(NAME)...$(GREEN)"
 	@$(CC) $(CFLAGS) -o $@ $(OBJS)
 	@tput cuu1 && tput el
@@ -73,7 +76,7 @@ ide-dieg:
 	@echo "$(NARANJA)██║  ██║╚██████╔╝██║  ██║██║ ╚═╝ ██║██║██████╔╝███████╗ ╚████╔╝ $(VERDE)   ╚═╝ ██╔═╝ "
 	@echo "$(NARANJA)╚═╝  ╚═╝ ╚═════╝ ╚═╝  ╚═╝╚═╝     ╚═╝╚═╝╚═════╝ ╚══════╝  ╚═══╝  $(VERDE)       ╚═╝  $(NC)"
 
-cpp_title:
+cpp_title: ide-dieg
 	@echo " ____  ____  ____   __   _  _          __   __  ____  "
 	@echo "(    \(  _ \(  __) / _\ ( \/ )       _(  ) /  \(  _ \ "
 	@echo " ) D ( )   / ) _) /    \/ \/ \ ____ / \) \(  O )) _ ( "
