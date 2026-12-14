@@ -15,12 +15,17 @@
 #include <iostream>
 #include <string>
 
+// Imprime 42 seguido de un salto de línea.
+// print(42);
 template <typename T>
 void print(const T &data)
 {
 	std::cout << data << std::endl;
 }
 
+// Incrementa la variable original, que pasa de 4 a 5.
+// int valor = 4;
+// increment(valor);
 template <typename T>
 void increment(T &data)
 {

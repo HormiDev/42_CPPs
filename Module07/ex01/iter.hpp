@@ -16,6 +16,9 @@
 #include <cstddef>
 #include <stdexcept>
 
+// Crea un array dinámico de tres enteros con comprobación de índices.
+// CheckedArray<int> valores(3);
+// valores[0] = 42;
 template <typename T>
 class CheckedArray
 {
@@ -50,6 +53,9 @@ public:
     }
 };
 
+// Incrementa cada elemento de un array local cuyo tamaño conoce iter.
+// int valores[] = {1, 2, 3};
+// iter(valores, 3, increment<int>);
 template <typename T, std::size_t N, typename F>
 void iter(T (&array)[N], const std::size_t length, F func)
 {
@@ -61,6 +67,11 @@ void iter(T (&array)[N], const std::size_t length, F func)
         func(array[i]);
 }
 
+// Imprime los elementos de un array dinámico accesible por un puntero.
+// Quien llama a iter indica cuántos elementos hay disponibles.
+// int *valores = new int[3]();
+// iter(valores, 3, print<int>);
+// delete[] valores;
 template <typename T, typename F>
 void iter(T *const &array, const std::size_t length, F func)
 {
@@ -72,6 +83,9 @@ void iter(T *const &array, const std::size_t length, F func)
         func(array[i]);
 }
 
+// Incrementa cada elemento de un CheckedArray modificable.
+// CheckedArray<int> valores(3);
+// iter(valores, valores.size(), increment<int>);
 template <typename T, typename F>
 void iter(CheckedArray<T> &array, const std::size_t length, F func)
 {
@@ -83,6 +97,9 @@ void iter(CheckedArray<T> &array, const std::size_t length, F func)
         func(array[i]);
 }
 
+// Imprime cada elemento de un CheckedArray constante.
+// const CheckedArray<int> valores(3);
+// iter(valores, valores.size(), print<int>);
 template <typename T, typename F>
 void iter(const CheckedArray<T> &array, const std::size_t length, F func)
 {
